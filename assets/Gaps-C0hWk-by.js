@@ -1,0 +1,16 @@
+import{B as e,I as t,J as n,L as r,O as i,P as a,Tt as o,U as s,Y as c,dt as l,gt as u,h as d,jt as f,kt as p,nt as m,rt as h,st as g,wt as _,z as v}from"./index-CnldOHSP.js";var y=f(p(),1),b=h(),x=e=>e.toFixed(2).replace(`.`,`,`).replace(/,?0+$/,``);function S(){let{content:f,d:p,cert:h}=m();g();let[S,C]=y.useState(!1),w=d(p,h),T=S?w:w.slice(0,5),E=p.exams(h).at(-1),D=E&&p.masteryAt(h,E.submittedAt),O=E&&p.masteryAt(h,E.submittedAt+1),k=D&&O?[...O.values()].filter(e=>D.get(e.objective).state!==e.state):[];return b.jsxs(s,{title:`Lỗ hổng kiến thức`,lead:`${h}: các objective giúp bạn thêm nhiều điểm nhất nếu cải thiện.`,actions:b.jsx(`button`,{className:`btn`,disabled:!w.length,onClick:async()=>{let e=u(),t=`---
+title: Knowledge gaps ${h}
+certification: ${h}
+syllabus_version: "${f.cert(h).syllabusVersion}"
+last_updated: ${e}
+---
+
+# Lỗ hổng kiến thức ${h}, ${e}
+
+Mức thành thạo và thứ tự ưu tiên là cách tính riêng của dự án, không phải thước đo của ISTQB.
+
+| Objective | K-level | Loại | Ưu tiên | Bằng chứng |
+|---|---|---|---|---|
+${w.map(e=>`| ${e.objective.id} | ${e.objective.kLevel} | ${i[e.type]} | ${x(e.priority)} | ${e.reason} |`).join(`
+`)}
+`;c(`${e}-gap-analysis-${h}.md`,t,`text/markdown`)},children:`Tải tóm tắt`}),children:[b.jsx(`p`,{className:`muted small`,children:`Ưu tiên = điểm thi kỳ vọng × (1 − tỷ lệ đúng). Objective có dưới 3 câu được tính tỷ lệ đúng bằng 0 để xếp hạng.`}),w.length?b.jsx(`ol`,{className:`list ranked`,children:T.map((e,t)=>{let r=e.objective,s=f.section(h,r.section)?.objectives.some(e=>e.id===r.id),c=p.practisable(h).filter(e=>e.objective===r.id).length;return b.jsxs(`li`,{children:[b.jsx(`b`,{className:`rank`,children:t+1}),b.jsxs(`div`,{className:`grow`,children:[b.jsxs(`p`,{className:`row wrap`,children:[b.jsx(o,{className:`mono`,to:`/lo/${h}/${r.id}`,children:r.id}),b.jsx(v,{k:r.kLevel}),b.jsx(a,{tone:e.type.startsWith(`weak`)||e.type===`confusion`?`bad`:``,children:i[e.type]}),b.jsx(n,{state:e.mastery.state})]}),b.jsx(`p`,{children:r.text}),b.jsxs(`p`,{className:`small muted`,children:[e.reason,`. Ưu tiên `,x(e.priority),` = `,x(e.points),` điểm × (1 − `,e.mastery.count<3?`0`:x(e.mastery.score),`).`]}),e.missing.length>0&&b.jsxs(`p`,{className:`small`,children:[`Nên học trước: `,e.missing.map(e=>b.jsxs(o,{to:`/lo/${h}/${e.id}`,children:[e.id,` `]},e.id))]}),b.jsxs(`div`,{className:`row wrap`,children:[s?b.jsx(o,{className:`btn`,to:_(h,r.section,r.id),children:`Mở bài học`}):b.jsx(`span`,{className:`muted small`,children:`Chưa có bài học`}),c?b.jsx(o,{className:`btn`,to:`/practice?cert=${h}&lo=${r.id}`,children:`Luyện tập`}):b.jsx(`span`,{className:`muted small`,children:`Chưa có câu hỏi`})]})]})]},r.id)})}):b.jsx(r,{title:`Chưa thấy lỗ hổng nào`,children:`Mọi objective đều ở mức Khá hoặc Vững.`}),w.length>5&&b.jsx(`button`,{className:`btn`,onClick:()=>C(!S),children:S?`Chỉ hiện 5 mục đầu`:`Hiện tất cả ${w.length} mục`}),E&&b.jsx(t,{title:`Trước và sau lần thi thử gần nhất`,children:k.length?b.jsx(`ul`,{className:`list`,children:k.map(e=>b.jsxs(`li`,{children:[b.jsx(o,{to:`/lo/${h}/${e.objective}`,children:e.objective}),b.jsxs(`span`,{children:[l[D.get(e.objective).state],` → `,l[e.state]]})]},e.objective))}):b.jsx(`p`,{className:`muted`,children:`Không objective nào đổi mức.`})}),b.jsx(e,{})]})}export{S as default};
